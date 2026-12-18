@@ -1,0 +1,84 @@
+[project]
+name = "claim-validator"
+version = "1.0.0"
+description = "Decides whether an insurance claim is covered by a policy and returns a cited, structured decision."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn[standard]>=0.38",
+    "pydantic>=2.12",
+    "pydantic-settings>=2.11",
+    "sqlalchemy[asyncio]>=2.0.44",
+    "asyncpg>=0.30",
+    "aiosqlite>=0.21",
+    "alembic>=1.17",
+    # Exact pin: upgrade deliberately, after reading the changelog and running the live eval.
+    "litellm==1.111.0",
+    "pypdf>=6.1",
+    "python-multipart>=0.0.20",
+    "rapidfuzz>=3.14",
+    "structlog>=25.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "pytest-asyncio>=1.2",
+    "pytest-cov>=7.0",
+    "httpx>=0.28",
+    "hypothesis>=6.140",
+    "mypy>=1.18",
+    "ruff>=0.14",
+    "pip-audit>=2.9",
+    "pyyaml>=6.0",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claim_validator"]
+
+[tool.uv]
+# Cooldown: only resolve releases published at least 7 days before this date.
+# Move the date forward deliberately when upgrading.
+exclude-newer = "2026-12-10T00:00:00Z"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: calls real LLM providers; needs API keys (run with -m live)"]
+addopts = "-m 'not live'"
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+
+[tool.mypy]
+python_version = "3.13"
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+packages = ["claim_validator"]
+warn_unused_ignores = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "claim_validator.domain.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["litellm.*", "pypdf.*", "rapidfuzz.*"]
+ignore_missing_imports = true

@@ -1,0 +1,23 @@
+{
+  "document_type": "claim",
+  "facts": [
+    {"name": "claim.number", "value": "CLM-2024-00501", "quote": "Claim Number: CLM-2024-00501", "provenance": "claim_form"},
+    {"name": "claim.policy_number", "value": "POL-2024-CAR-00142", "quote": "Policy Number: POL-2024-CAR-00142", "provenance": "claim_form"},
+    {"name": "incident.date", "value": "2024-11-22", "quote": "Date of Incident: 22 November 2024", "provenance": "claim_form"},
+    {"name": "incident.type", "value": "Collision", "quote": "Incident Type: Collision", "provenance": "claim_form"},
+    {"name": "incident.cause", "value": "collision", "quote": "Incident Type: Collision", "provenance": "claim_form"},
+    {"name": "incident.location", "value": "Circuit Park Zandvoort", "quote": "at Circuit Park Zandvoort", "provenance": "narrative"},
+    {"name": "incident.location_type", "value": "closed_circuit", "quote": "Participants drove their personal vehicles on the track", "provenance": "narrative"},
+    {"name": "activity.description", "value": "Experience day organised by a car club: open, non-timed track session", "quote": "Participants drove their personal vehicles on the track in an open, non-timed session.", "provenance": "narrative"},
+    {"name": "activity.timed", "value": false, "quote": "There were no lap times recorded and no competitive element.", "provenance": "narrative"},
+    {"name": "activity.competitive", "value": false, "quote": "This was not a race. There were no competitors, no timing, and no prize.", "provenance": "policyholder_statement"},
+    {"name": "third_party.involved", "value": false, "quote": "Third Party: No", "provenance": "claim_form"},
+    {"name": "police_report.exists", "value": false, "quote": "Police Report: No", "provenance": "claim_form"},
+    {"name": "driver.alcohol_involved", "value": false, "quote": "Alcohol/Substances: None", "provenance": "claim_form"},
+    {"name": "driver.substances_involved", "value": false, "quote": "Alcohol/Substances: None", "provenance": "claim_form"},
+    {"name": "estimate.total", "value": "4,100", "unit": "EUR", "quote": "Estimated Damage: EUR 4,100", "provenance": "claim_form"}
+  ],
+  "damage_items": [
+    {"description": "front bumper, wheel, suspension arm", "subject": "insured_vehicle", "estimate": "4,100", "quote": "Estimated Damage: EUR 4,100 (front bumper, wheel, suspension arm)", "provenance": "claim_form"}
+  ]
+}

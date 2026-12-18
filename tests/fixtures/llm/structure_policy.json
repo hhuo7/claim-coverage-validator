@@ -1,0 +1,224 @@
+{
+  "document_type": "policy",
+  "schedule": {
+    "policy_number": "POL-2024-CAR-00142",
+    "coverage_type": "Comprehensive (All-Risk)",
+    "vehicle_description": "Volkswagen Golf (2021)",
+    "vehicle_plate": "XX-123-YY",
+    "period_start": "2024-01-01",
+    "period_end": "2024-12-31",
+    "deductible_amount": "250.00",
+    "deductible_currency": "EUR",
+    "endorsements": [],
+    "quotes": {
+      "policy_number": "Policy Number: POL-2024-CAR-00142",
+      "period": "Coverage Period: 1 January 2024 - 31 December 2024",
+      "deductible": "Deductible: EUR 250.00",
+      "vehicle_plate": "License Plate: XX-123-YY"
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "pol:art-3.1",
+      "condition": {
+        "op": "any_of",
+        "items": [
+          {
+            "kind": "computable",
+            "description": "Damage to property of a third party",
+            "fact": "damage.subjects",
+            "operator": "contains",
+            "value": "third_party_property",
+            "source_quote": "Third-party liability"
+          },
+          {
+            "kind": "computable",
+            "description": "Injury to a person",
+            "fact": "damage.subjects",
+            "operator": "contains",
+            "value": "person",
+            "source_quote": "Third-party liability"
+          }
+        ]
+      },
+      "subjects": ["third_party_property", "person"]
+    },
+    {
+      "clause_id": "pol:art-3.2",
+      "condition": {
+        "op": "all_of",
+        "items": [
+          {
+            "kind": "computable",
+            "description": "The insured vehicle is damaged",
+            "fact": "damage.subjects",
+            "operator": "contains",
+            "value": "insured_vehicle",
+            "source_quote": "Damage to own vehicle"
+          },
+          {
+            "kind": "computable",
+            "description": "The cause is collision, fire or theft",
+            "fact": "incident.cause",
+            "operator": "in",
+            "value": ["collision", "fire", "theft"],
+            "source_quote": "collision, fire, theft"
+          }
+        ]
+      },
+      "subjects": ["insured_vehicle"]
+    },
+    {
+      "clause_id": "pol:art-3.3",
+      "condition": {
+        "op": "all_of",
+        "items": [
+          {
+            "kind": "interpretive",
+            "description": "The claim is for roadside assistance (breakdown help or towing) within Europe",
+            "source_quote": "Roadside assistance within Europe"
+          }
+        ]
+      }
+    },
+    {
+      "clause_id": "pol:art-3.4",
+      "condition": {
+        "op": "all_of",
+        "items": [
+          {
+            "kind": "interpretive",
+            "description": "The claim is for legal assistance in a dispute arising from use of the vehicle",
+            "source_quote": "Legal assistance in disputes"
+          }
+        ]
+      }
+    },
+    {
+      "clause_id": "pol:art-5.1",
+      "condition": {
+        "op": "all_of",
+        "items": [
+          {
+            "kind": "computable",
+            "description": "The policyholder caused the damage on purpose",
+            "fact": "incident.intentional",
+            "operator": "==",
+            "value": true,
+            "source_quote": "Intentional damage"
+          }
+        ]
+      },
+      "indicators": [{"fact": "incident.intentional", "operator": "==", "value": true}]
+    },
+    {
+      "clause_id": "pol:art-5.2",
+      "condition": {
+        "op": "all_of",
+        "items": [
+          {
+            "kind": "interpretive",
+            "description": "The activity was racing, a time trial or a competitive driving event",
+            "source_quote": "racing, time trials, or competitive driving events"
+          },
+          {
+            "kind": "computable",
+            "description": "The incident happened on a closed circuit",
+            "fact": "incident.location_type",
+            "operator": "==",
+            "value": "closed_circuit",
+            "source_quote": "on closed circuits"
+          }
+        ]
+      },
+      "indicators": [{"fact": "incident.location_type", "operator": "==", "value": "closed_circuit"}]
+    },
+    {
+      "clause_id": "pol:art-5.3",
+      "condition": {
+        "op": "any_of",
+        "items": [
+          {
+            "kind": "computable",
+            "description": "Blood alcohol content above 0.5",
+            "fact": "driver.bac",
+            "operator": ">",
+            "value": 0.5,
+            "source_quote": "BAC > 0.5"
+          },
+          {
+            "kind": "computable",
+            "description": "A controlled substance was involved",
+            "fact": "driver.substances_involved",
+            "operator": "==",
+            "value": true,
+            "source_quote": "any controlled substance"
+          }
+        ]
+      },
+      "indicators": [
+        {"fact": "driver.alcohol_involved", "operator": "==", "value": true},
+        {"fact": "driver.substances_involved", "operator": "==", "value": true}
+      ]
+    },
+    {
+      "clause_id": "pol:art-5.4",
+      "condition": {
+        "op": "all_of",
+        "items": [
+          {
+            "kind": "computable",
+            "description": "The vehicle was used for hire or reward",
+            "fact": "vehicle.commercial_use",
+            "operator": "==",
+            "value": true,
+            "source_quote": "commercial hire or reward"
+          }
+        ]
+      },
+      "indicators": [{"fact": "vehicle.commercial_use", "operator": "==", "value": true}],
+      "lifted_by_endorsement": "commercial use"
+    },
+    {
+      "clause_id": "pol:condition-1",
+      "condition": {
+        "op": "all_of",
+        "items": [
+          {
+            "kind": "computable",
+            "description": "Another party was involved",
+            "fact": "third_party.involved",
+            "operator": "==",
+            "value": true,
+            "source_quote": "the third party"
+          },
+          {
+            "kind": "computable",
+            "description": "The policyholder is not at fault",
+            "fact": "policyholder.at_fault",
+            "operator": "==",
+            "value": false,
+            "source_quote": "the policyholder is not at fault"
+          },
+          {
+            "kind": "computable",
+            "description": "The third party is identified",
+            "fact": "third_party.identified",
+            "operator": "==",
+            "value": true,
+            "source_quote": "the third party is identified"
+          },
+          {
+            "kind": "computable",
+            "description": "The third party is insured",
+            "fact": "third_party.insured",
+            "operator": "==",
+            "value": true,
+            "source_quote": "insured"
+          }
+        ]
+      },
+      "effect": "waive_deductible"
+    }
+  ]
+}

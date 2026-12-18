@@ -1,0 +1,7 @@
+{
+  "decision": "NOT_COVERED",
+  "coverage_articles": ["3.2"],
+  "exclusion_articles": ["5.3"],
+  "deductible_applies": null,
+  "rationale": "The police breathalyser recorded a BAC of 0.9, above the 0.5 limit of Article 5.3."
+}

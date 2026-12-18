@@ -1,0 +1,17 @@
+{
+  "judgements": [
+    {"element_id": "pol:art-3.3/e1", "status": "NOT_SATISFIED", "fact_ids": ["f4"], "rationale": "The claim is for collision damage, not for roadside assistance.", "self_confidence": 0.95},
+    {"element_id": "pol:art-3.4/e1", "status": "NOT_SATISFIED", "fact_ids": [], "rationale": "No legal dispute is described.", "self_confidence": 0.9},
+    {
+      "element_id": "pol:art-5.2/e1",
+      "status": "AMBIGUOUS",
+      "fact_ids": ["f8", "f9", "f10"],
+      "rationale": "The policy does not define 'competitive driving event'. The session was organised, on a closed circuit, but untimed and without competitors according to the claim.",
+      "readings": [
+        "Any organised driving event on a closed circuit counts as a 'driving event'; the exclusion applies.",
+        "The exclusion targets racing, timed runs and competition; an open, non-timed session with no competitive element is not covered by the words, so the exclusion does not apply."
+      ],
+      "self_confidence": 0.7
+    }
+  ]
+}

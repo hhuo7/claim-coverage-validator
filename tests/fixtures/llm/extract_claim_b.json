@@ -1,0 +1,21 @@
+{
+  "document_type": "claim",
+  "facts": [
+    {"name": "claim.number", "value": "CLM-2024-00412", "quote": "Claim Number: CLM-2024-00412", "provenance": "claim_form"},
+    {"name": "claim.policy_number", "value": "POL-2024-CAR-00142", "quote": "Policy Number: POL-2024-CAR-00142", "provenance": "claim_form"},
+    {"name": "incident.date", "value": "2024-11-03", "quote": "Date of Incident: 3 November 2024", "provenance": "claim_form"},
+    {"name": "incident.type", "value": "Single-vehicle collision", "quote": "Incident Type: Single-vehicle collision", "provenance": "claim_form"},
+    {"name": "incident.cause", "value": "collision", "quote": "Incident Type: Single-vehicle collision", "provenance": "claim_form"},
+    {"name": "incident.location", "value": "N232 near Amstelveen", "quote": "left the road on the N232 near Amstelveen", "provenance": "narrative"},
+    {"name": "incident.location_type", "value": "public_road", "quote": "left the road on the N232 near Amstelveen", "provenance": "narrative"},
+    {"name": "third_party.involved", "value": false, "quote": "Third Party: No", "provenance": "claim_form"},
+    {"name": "police_report.exists", "value": true, "quote": "Police Report: Yes - Report No. PL-2024-AMV-8821", "provenance": "claim_form"},
+    {"name": "police_report.number", "value": "PL-2024-AMV-8821", "quote": "Report No. PL-2024-AMV-8821", "provenance": "claim_form"},
+    {"name": "driver.alcohol_involved", "value": true, "quote": "Alcohol/Substances: BAC 0.9 confirmed by police breathalyser", "provenance": "official_record"},
+    {"name": "driver.bac", "value": 0.9, "quote": "A breathalyser test administered by responding officers recorded a BAC of 0.9 for the policyholder.", "provenance": "official_record"},
+    {"name": "estimate.total", "value": "8,200", "unit": "EUR", "quote": "Estimated Damage: EUR 8,200", "provenance": "claim_form"}
+  ],
+  "damage_items": [
+    {"description": "front end, airbags deployed", "subject": "insured_vehicle", "estimate": "8,200", "quote": "Estimated Damage: EUR 8,200 (front end, airbags deployed)", "provenance": "claim_form"}
+  ]
+}

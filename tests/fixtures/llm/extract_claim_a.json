@@ -1,0 +1,24 @@
+{
+  "document_type": "claim",
+  "facts": [
+    {"name": "claim.number", "value": "CLM-2024-00334", "quote": "Claim Number: CLM-2024-00334", "provenance": "claim_form"},
+    {"name": "claim.policy_number", "value": "POL-2024-CAR-00142", "quote": "Policy Number: POL-2024-CAR-00142", "provenance": "claim_form"},
+    {"name": "incident.date", "value": "2024-10-14", "quote": "Date of Incident: 14 October 2024", "provenance": "claim_form"},
+    {"name": "incident.type", "value": "Collision", "quote": "Incident Type: Collision", "provenance": "claim_form"},
+    {"name": "incident.cause", "value": "collision", "quote": "Incident Type: Collision", "provenance": "claim_form"},
+    {"name": "incident.location", "value": "A10 ring road, Amsterdam", "quote": "on the A10 ring road in Amsterdam", "provenance": "narrative"},
+    {"name": "incident.location_type", "value": "public_road", "quote": "on the A10 ring road in Amsterdam", "provenance": "narrative"},
+    {"name": "third_party.involved", "value": true, "quote": "Third Party: Yes - identified, insured with Allianz", "provenance": "claim_form"},
+    {"name": "third_party.identified", "value": true, "quote": "Third Party: Yes - identified, insured with Allianz", "provenance": "claim_form"},
+    {"name": "third_party.insured", "value": true, "quote": "Third Party: Yes - identified, insured with Allianz", "provenance": "claim_form"},
+    {"name": "third_party.insurer", "value": "Allianz", "quote": "insured with Allianz", "provenance": "claim_form"},
+    {"name": "policyholder.at_fault", "value": false, "quote": "The third-party driver admitted fault at the scene.", "provenance": "narrative"},
+    {"name": "police_report.exists", "value": false, "quote": "Police Report: No - parties agreed on-site", "provenance": "claim_form"},
+    {"name": "driver.alcohol_involved", "value": false, "quote": "Alcohol/Substances: None reported", "provenance": "claim_form"},
+    {"name": "driver.substances_involved", "value": false, "quote": "Alcohol/Substances: None reported", "provenance": "claim_form"},
+    {"name": "estimate.total", "value": "3,400", "unit": "EUR", "quote": "Estimated Damage: EUR 3,400", "provenance": "claim_form"}
+  ],
+  "damage_items": [
+    {"description": "rear bumper, taillights, trunk lid", "subject": "insured_vehicle", "estimate": "3,400", "quote": "Estimated Damage: EUR 3,400 (rear bumper, taillights, trunk lid)", "provenance": "claim_form"}
+  ]
+}

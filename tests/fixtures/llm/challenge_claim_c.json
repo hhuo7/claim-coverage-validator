@@ -1,0 +1,7 @@
+{
+  "decision": "COVERED",
+  "coverage_articles": ["3.2"],
+  "exclusion_articles": [],
+  "deductible_applies": true,
+  "rationale": "The session was not timed and had no competitive element, so Article 5.2 does not apply; collision damage falls under Article 3.2."
+}

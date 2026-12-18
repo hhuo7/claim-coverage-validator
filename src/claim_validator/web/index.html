@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim Coverage Validator</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Claim Coverage Validator</h1>
+      <a href="/docs">API reference</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2 class="step"><span>1</span> Documents</h2>
+    <div class="columns">
+      <section class="panel" id="policy-panel" aria-labelledby="policy-heading">
+        <div class="panel-head">
+          <h3 id="policy-heading">Policy</h3>
+          <button type="button" class="link replace" hidden>Load a different policy</button>
+        </div>
+        <div class="inputs">
+          <form class="doc-form" data-kind="policy">
+            <div class="tabs" role="tablist">
+              <button type="button" role="tab" aria-selected="true" data-tab="file">Upload file</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="text">Paste text</button>
+            </div>
+            <div class="tab-body" data-body="file">
+              <label class="drop">
+                <input type="file" name="file" accept=".pdf,.md,.markdown,.txt,application/pdf,text/plain,text/markdown">
+                <span class="drop-label">Choose a PDF, Markdown or text file, or drop it here</span>
+              </label>
+            </div>
+            <div class="tab-body" data-body="text" hidden>
+              <label class="sr-only" for="policy-text">Policy text</label>
+              <textarea id="policy-text" name="text" rows="10" placeholder="Paste the policy wording"></textarea>
+            </div>
+            <div class="row">
+              <button type="submit" class="primary">Read policy</button>
+              <span class="status" aria-live="polite"></span>
+            </div>
+          </form>
+          <form class="open-form" data-kind="policy">
+            <label for="policy-open">Or open a stored policy</label>
+            <div class="row">
+              <input id="policy-open" name="id" placeholder="pol_..." autocomplete="off" spellcheck="false">
+              <button type="submit">Open</button>
+            </div>
+          </form>
+        </div>
+        <div class="error" role="alert" hidden></div>
+        <div class="summary" hidden></div>
+      </section>
+
+      <section class="panel" id="claim-panel" aria-labelledby="claim-heading">
+        <div class="panel-head">
+          <h3 id="claim-heading">Claim</h3>
+          <button type="button" class="link replace" hidden>Load a different claim</button>
+        </div>
+        <div class="inputs">
+          <form class="doc-form" data-kind="claim">
+            <div class="tabs" role="tablist">
+              <button type="button" role="tab" aria-selected="true" data-tab="file">Upload file</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="text">Paste text</button>
+            </div>
+            <div class="tab-body" data-body="file">
+              <label class="drop">
+                <input type="file" name="file" accept=".pdf,.md,.markdown,.txt,application/pdf,text/plain,text/markdown">
+                <span class="drop-label">Choose a PDF, Markdown or text file, or drop it here</span>
+              </label>
+            </div>
+            <div class="tab-body" data-body="text" hidden>
+              <label class="sr-only" for="claim-text">Claim text</label>
+              <textarea id="claim-text" name="text" rows="10" placeholder="Paste the claim description"></textarea>
+            </div>
+            <div class="row">
+              <button type="submit" class="primary">Read claim</button>
+              <span class="status" aria-live="polite"></span>
+            </div>
+          </form>
+          <form class="open-form" data-kind="claim">
+            <label for="claim-open">Or open a stored claim</label>
+            <div class="row">
+              <input id="claim-open" name="id" placeholder="clm_..." autocomplete="off" spellcheck="false">
+              <button type="submit">Open</button>
+            </div>
+          </form>
+        </div>
+        <div class="error" role="alert" hidden></div>
+        <div class="summary" hidden></div>
+      </section>
+    </div>
+
+    <section id="review" hidden>
+      <h2 class="step"><span>2</span> Check what was read</h2>
+      <p class="hint">The decision is only as good as this reading. Check the facts against the claim and the clause conditions against the policy before validating.</p>
+      <div class="tabs" role="tablist" id="review-tabs">
+        <button type="button" role="tab" aria-selected="true" data-tab="facts">Claim facts</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="clauses">Policy clauses</button>
+      </div>
+      <div class="tab-body" data-body="facts" id="review-facts"></div>
+      <div class="tab-body" data-body="clauses" id="review-clauses" hidden></div>
+    </section>
+
+    <section class="validate-bar" aria-label="Validate">
+      <h2 class="step"><span>3</span> Validate</h2>
+      <p id="selection">Read or open a policy and a claim to validate.</p>
+      <div class="row">
+        <button type="button" id="validate" class="primary" disabled>Validate claim</button>
+        <span class="status" id="validate-status" aria-live="polite"></span>
+      </div>
+      <div class="error" id="validate-error" role="alert" hidden></div>
+    </section>
+
+    <section id="result" aria-live="polite" hidden></section>
+
+    <section id="history" hidden>
+      <h2>Validations in this session</h2>
+      <ol id="history-list"></ol>
+    </section>
+  </main>
+</body>
+</html>

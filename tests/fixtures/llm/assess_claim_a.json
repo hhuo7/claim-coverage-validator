@@ -1,0 +1,7 @@
+{
+  "judgements": [
+    {"element_id": "pol:art-3.3/e1", "status": "NOT_SATISFIED", "fact_ids": ["f4"], "rationale": "The claim is for collision damage, not for roadside assistance.", "self_confidence": 0.95},
+    {"element_id": "pol:art-3.4/e1", "status": "NOT_SATISFIED", "fact_ids": [], "rationale": "No legal dispute is described; the other driver admitted fault.", "self_confidence": 0.9},
+    {"element_id": "pol:art-5.2/e1", "status": "NOT_SATISFIED", "fact_ids": ["f6"], "rationale": "The vehicle was stationary in traffic on a public ring road; no racing or driving event.", "self_confidence": 0.95}
+  ]
+}
