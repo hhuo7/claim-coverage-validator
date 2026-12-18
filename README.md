@@ -9,7 +9,7 @@ A REST API that decides whether an insurance claim is covered by a policy. The r
 - `UNCERTAIN` as a first-class outcome, with both readings of ambiguous wording or the fact that is missing.
 - The LLM interprets and code decides: three-valued logic, gates G1-G4 and decision table R1-R8.
 - Evidence quotes cut from the stored documents by span and verified, never taken from model text.
-- A blind challenger model that can make a decision more cautious, never less.
+- A blind challenger model that can make a decision more cautious.
 - Human-review routing, with the rule trace and model, prompt and engine versions stored for every validation.
 
 ## Tech stack
@@ -343,6 +343,12 @@ tests/          unit/, api/, eval/, fixtures/
 ```
 
 ## Preview
+<img width="1468" height="837" alt="image" src="https://github.com/user-attachments/assets/f7a309ca-c8d1-4e1a-8d63-d8c5256e0b52" />
+<img width="1442" height="867" alt="image" src="https://github.com/user-attachments/assets/b2aed3ff-52ae-4859-94c1-c216b66f2339" />
+<img width="1452" height="850" alt="image" src="https://github.com/user-attachments/assets/2b0c8a7a-f493-4ad5-9463-f4cb15da4eaa" />
+<img width="1452" height="821" alt="image" src="https://github.com/user-attachments/assets/5ae69ccc-ce38-4f8b-b294-85bd391ca85a" />
+
+
 
 
 
