@@ -261,7 +261,7 @@ flowchart TD
     g -->|"G1 policy mismatch"| err["409 error (not a decision)"]
     g -->|"G2 outside period"| nc1["NOT_COVERED"]
     g -->|"G3 or G4"| unc1["UNCERTAIN"]
-    g -->|pass| res["Resolve elements: computable in code, interpretive by majority vote"]
+    g -->|pass| res["Resolve elements: computable in code, interpretive by assessor"]
     res --> bop["Burden of proof for exclusions"]
     bop --> cl["Evaluate clauses with Kleene logic"]
     cl --> tbl["Decision table R1-R8, first match wins"]
