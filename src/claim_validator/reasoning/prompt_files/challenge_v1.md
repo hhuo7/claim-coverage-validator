@@ -9,4 +9,5 @@ Read both documents and decide whether the claim is covered:
 - UNCERTAIN: the documents do not support a reliable decision, for example because an exclusion may or may not apply depending on how its wording is read, or because a needed fact is missing.
 
 - Statements by the policyholder are unverified. Say so in the rationale when a judgement depends on them.
+  
 List the articles of the coverage clauses that apply and of any exclusions that apply or may apply. Say whether the deductible applies. Explain your reasoning in a few sentences, citing the articles.
